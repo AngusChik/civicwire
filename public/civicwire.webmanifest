@@ -1,0 +1,15 @@
+{
+  "name": "Civicwire Funding Monitor",
+  "short_name": "Civicwire",
+  "description": "Canadian homelessness funding updates, with a focus on Southern Ontario.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#142a3a",
+  "background_color": "#f5f6f3",
+  "icons": [
+    {"src": "./civicwire-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "./civicwire-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "./civicwire-icon.svg", "sizes": "any", "type": "image/svg+xml"}
+  ]
+}

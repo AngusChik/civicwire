@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#142a3a">
+  <meta name="description" content="Track federal, provincial and local homelessness funding in Canada, with a focus on Southern Ontario.">
+  <title>Civicwire · Funding monitor</title>
+  <link rel="icon" href="./civicwire-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./civicwire-192.png">
+  <link rel="manifest" href="./civicwire.webmanifest">
+  <link rel="preload" as="font" href="./instrument-sans.ttf" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./dashboard.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-feed" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h4v4H7zM14 8h3m-3 4h3M7 16h10"/></symbol>
+    <symbol id="i-source" viewBox="0 0 24 24"><path d="m12 3 9 4.5-9 4.5-9-4.5 9-4.5Zm-9 9 9 4.5 9-4.5m-18 4.5 9 4.5 9-4.5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9Zm-8.4 12a2.7 2.7 0 0 0 4.8 0"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5.4-7 11-7 11s-7-5.6-7-11a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="6.6"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-9 9m-1-8H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 8a8 8 0 0 0-13-3L3.5 8M4 3v5h5m-5 8a8 8 0 0 0 13 3l3.5-3M20 21v-5h-5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24"><path d="M2 12h4l3-7 5 14 3-7h5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 7h8m5 0h3M4 17h3m5 0h8"/><circle cx="14.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></symbol>
+  </svg>
+  <a href="#content" class="skip">Skip to content</a>
+  <header class="header"><div class="header-inner">
+    <a href="./" data-view="feed" class="brand" aria-label="Civicwire home"><img src="./civicwire-icon.svg" alt="">Civicwire</a>
+    <nav aria-label="Main navigation" class="navigation">
+      <a data-view="feed" href="./" aria-current="page"><svg class="icon"><use href="#i-feed"/></svg>Monitor</a>
+      <a data-view="sources" href="./?view=sources"><svg class="icon"><use href="#i-source"/></svg>Sources</a>
+      <a data-view="alerts" href="./?view=alerts"><svg class="icon"><use href="#i-bell"/></svg>Alerts<span id="unread-mark" hidden></span></a>
+    </nav>
+    <span class="edition"><svg class="icon"><use href="#i-globe"/></svg> Canada</span>
+  </div></header>
+  <main id="content" class="page">
+    <section class="masthead" aria-labelledby="page-title">
+      <div class="mast-map"><img id="mast-default-map" src="./coverage.svg" alt="Southern Ontario map showing London, Guelph, Mississauga, Vaughan and Toronto."><canvas id="mast-area-map" role="img" aria-label="Coverage map" hidden></canvas></div>
+      <div class="mast-copy">
+        <div class="geo-label"><svg class="icon"><use href="#i-pin"/></svg><span id="mast-area-label">Southern Ontario &amp; Canada</span></div>
+        <h1 id="page-title">Funding monitor</h1>
+        <p>Homelessness funding decisions, grants, and local reporting in one place.</p>
+      </div>
+    </section>
+    <div id="feed-pane" class="workbench">
+      <section class="feed-panel" aria-labelledby="feed-title">
+        <div class="section-heading"><div><h2 id="feed-title">Funding feed</h2></div><label class="sort-label"><svg class="icon"><use href="#i-tune"/></svg><span class="sr-only">Sort funding updates</span><select id="sort"><option value="local">Regional priority</option><option value="newest">Newest first</option></select><svg class="icon sort-chevron"><use href="#i-down"/></svg></label></div>
+        <div class="mobile-status"><span id="mobile-state">Checking sources</span><button type="button" id="mobile-refresh" class="text-button"><svg class="icon"><use href="#i-refresh"/></svg> <span>Check now</span></button></div>
+        <button type="button" id="area-open" class="active-area" aria-haspopup="dialog" aria-controls="area-picker">
+          <span class="area-pin"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+          <span class="active-area-copy"><small>Coverage area</small><strong id="area-current">Canada-wide</strong></span>
+          <span class="area-edit">Change area</span>
+        </button>
+        <div class="filter-bar">
+          <label class="search-box"><svg class="icon"><use href="#i-search"/></svg><span class="sr-only">Search updates</span><input type="search" id="query" placeholder="Search updates" autocomplete="off"></label>
+          <label class="select-box"><span class="sr-only">Filter by region</span><select id="region"><option value="">All regions</option></select><svg class="icon"><use href="#i-down"/></svg></label>
+          <label class="select-box"><span class="sr-only">Filter by government level</span><select id="level"><option value="">All levels</option></select><svg class="icon"><use href="#i-down"/></svg></label>
+        </div>
+        <div class="results-line"><span id="result-count" aria-live="polite">Loading updates…</span><button id="clear-filters" class="text-button" hidden>Clear filters</button></div>
+        <div id="feed-list" class="feed-list" aria-busy="true"><div class="empty"><span class="spinner"></span><p>Checking funding sources…</p></div></div>
+        <button id="show-more" class="button more" hidden>Show more updates</button>
+      </section>
+      <aside class="sidebar" aria-label="Monitoring controls">
+        <section class="side-card status-card"><div class="card-heading"><svg class="icon"><use href="#i-signal"/></svg><h2>Monitor status</h2></div>
+          <div class="status-line"><span class="status-dot" id="status-dot"></span><strong id="status-label">Checking sources</strong></div>
+          <div class="status-rows"><div><span>Last checked</span><strong id="checked-time">Checking…</strong></div><div><span>Sources reached</span><a id="source-count" href="./?view=sources" data-view="sources">Checking…</a></div></div>
+          <p class="side-note" id="monitor-note">The feed checks for updates while this app is active.</p>
+          <button id="refresh" class="button refresh"><svg class="icon"><use href="#i-refresh"/></svg><span>Check now</span></button>
+        </section>
+        <section class="side-card"><div class="card-heading"><svg class="icon"><use href="#i-bell"/></svg><h2>Your alerts</h2></div>
+          <p class="alert-freq" id="side-frequency">ASAP alerts</p><p class="side-note" id="side-alert-note">New matches appear in your alert history.</p>
+          <a class="side-action" href="./?view=alerts" data-view="alerts"><svg class="icon"><use href="#i-tune"/></svg> Alert settings</a>
+        </section>
+      </aside>
+    </div>
+    <section id="sources-pane" class="secondary" hidden aria-labelledby="sources-title">
+      <div class="section-heading"><div><h2 id="sources-title">Source directory</h2><p>Official notices and news searches checked by the monitor.</p></div></div>
+      <div id="sources-list" class="source-grid"></div>
+    </section>
+    <section id="alerts-pane" class="secondary" hidden aria-labelledby="alerts-title">
+      <div class="section-heading"><div><h2 id="alerts-title">Alert settings</h2><p>Choose when new matches reach you on this device.</p></div></div>
+      <div class="alerts-grid">
+        <section class="settings-card"><h3>Delivery frequency</h3>
+          <fieldset id="frequency"><legend class="sr-only">Delivery frequency</legend>
+            <label class="radio-option"><input type="radio" name="frequency" value="asap"><span><strong>ASAP alerts</strong><small>When a check discovers new matches.</small></span></label>
+            <label class="radio-option"><input type="radio" name="frequency" value="daily"><span><strong>Daily recap</strong><small>Group new matches into one recap every 24 hours.</small></span></label>
+            <label class="radio-option"><input type="radio" name="frequency" value="weekly"><span><strong>Weekly recap</strong><small>Group new matches into one recap every 7 days.</small></span></label>
+          </fieldset>
+          <h3 class="device-title">Device notifications</h3><p id="device-note" class="muted">New matches appear in your alert history while the monitor is active.</p>
+          <button id="enable-device" class="button"><svg class="icon"><use href="#i-bell"/></svg><span>Enable device notifications</span></button>
+          <p id="alert-delivery-note" class="fineprint">Keep the app open for background checks. Browsers can pause checks when the app is in the background. If a recap is due, it appears at the next active check.</p>
+        </section>
+        <section class="settings-card"><div class="section-heading compact"><h3>Alert history</h3><span id="pending" class="pending"></span></div><div id="history"></div></section>
+      </div>
+    </section>
+  </main>
+  <dialog id="area-picker" class="area-dialog" aria-labelledby="area-heading" aria-describedby="area-purpose">
+    <header class="area-heading"><div><h2 id="area-heading" tabindex="-1">Choose your coverage area</h2><p id="area-purpose">Follow funding tied to communities within a distance you choose.</p></div><button type="button" id="area-close" class="area-close" aria-label="Close area picker">&times;</button></header>
+    <div class="area-body">
+      <div class="place-control">
+        <label for="area-search">Canadian community</label>
+        <div class="place-search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="area-search" type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="area-options" placeholder="Search a city or town" autocomplete="off" spellcheck="false"></div>
+        <div id="area-options" class="place-results" role="listbox" aria-label="Canadian communities" hidden></div>
+        <span class="sr-only" id="area-search-status" aria-live="polite"></span>
+      </div>
+      <figure class="area-map"><canvas id="area-preview" role="img" aria-label="Map of Canadian communities"></canvas><figcaption id="area-map-caption">Canada-wide coverage</figcaption><small class="map-credit">Natural Earth · <a href="./places-attribution.txt" target="_blank" rel="noopener">GeoNames</a></small></figure>
+      <div class="radius-control"><div><label for="area-radius">Search radius</label><output id="area-radius-value" for="area-radius">50 km</output></div><input type="range" id="area-radius" min="0" max="6" value="3" step="1" aria-valuetext="50 kilometres"><div class="range-limits" aria-hidden="true"><span>5 km</span><span>500 km</span></div></div>
+      <label class="area-broad"><input type="checkbox" id="area-broad" checked><span><strong>Include broader funding</strong><small>Include notices that apply across the selected province or all of Canada.</small></span></label>
+    </div>
+    <footer class="area-footer"><button type="button" id="area-reset" class="area-reset">Use all of Canada</button><div><button type="button" id="area-cancel" class="button">Cancel</button><button type="button" id="area-apply" class="button area-apply" disabled>Apply area</button></div></footer>
+  </dialog>
+  <footer class="footer"><span>Civicwire</span><span>Canadian homelessness funding monitor</span></footer>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <noscript>This monitor needs JavaScript to load and refresh funding updates.</noscript>
+  <script type="module" src="./dashboard.mjs"></script>
+</body></html>
+

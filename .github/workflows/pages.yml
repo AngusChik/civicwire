@@ -1,0 +1,64 @@
+name: Refresh and publish Civicwire
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '13,43 * * * *'
+
+permissions: {}
+
+concurrency:
+  group: civicwire-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Check collector and coverage behavior
+        run: node --test
+      - name: Collect public notices and build the dashboard
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+        shell: bash
+        run: |
+          previous="$RUNNER_TEMP/previous-feed.json"
+          status=$(curl --silent --show-error --location --proto '=https' --retry 3 --max-time 40 \
+            --output "$previous" --write-out '%{http_code}' \
+            "${PAGES_URL%/}/data/feed.json?run=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}")
+          case "$status" in
+            200) node scripts/build-pages.mjs --previous-file "$previous" ;;
+            404) node scripts/build-pages.mjs ;;
+            *) echo "Could not read the published feed (HTTP $status)"; exit 1 ;;
+          esac
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist/pages
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish dashboard and feed
+        id: deployment
+        uses: actions/deploy-pages@v4

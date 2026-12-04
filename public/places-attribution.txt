@@ -1,0 +1,35 @@
+Civicwire Canadian place centres
+
+Place names, coordinates, reference populations and numerical identifiers are
+derived from GeoNames, https://www.geonames.org/, under Creative Commons
+Attribution 4.0 International: https://creativecommons.org/licenses/by/4.0/.
+GeoNames does not endorse this application.
+
+Source: https://download.geonames.org/export/dump/CA.zip
+Field and licence documentation: https://download.geonames.org/export/dump/readme.txt
+Downloaded December 3, 2026 (Eastern time).
+SHA-256 of the downloaded ZIP: ab7ec5a99cb90f8259c449608dafc3dc18eefa446db9f48ad0da70659242239e
+
+The subset contains 8,704 Canadian settlements and neighbourhoods. Provincial
+codes have been converted to Canadian postal abbreviations. Coordinates are
+rounded to four decimal places. A population of zero means that a reference
+population was unavailable; these values rank search results and are not current
+census estimates.
+
+The subset retains populated places (PPL, PPLX, PPLA, PPLA2, PPLA3, PPLA4 and
+PPLC) with at least 100 reported residents, administrative seats regardless of
+population, and places of these types in the northern territories and in Ontario
+from 41.6 to under 46.65 degrees north and from 83.95 to 74.30 degrees west.
+Populated localities (PPLL) with a reported population and those in the northern
+territories are also included.
+
+Civicwire adds common spelling variants and regional search terms. When a
+notice names a service region, selected member communities act as representative
+points. They are not municipal boundaries or addresses where funding was spent.
+Distances are straight-line distances between geographic centres.
+
+Regional references include:
+https://peelregion.ca/business/planning/official-plans
+https://www.york.ca/york-region/local-municipalities
+https://www.wellington.ca/programmes-services/housing-services-supports/about-wellington-guelph-housing-services
+https://www.regionofwaterloo.ca/government-and-council/council/
